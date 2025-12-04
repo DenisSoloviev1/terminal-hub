@@ -1,3 +1,6 @@
+#!/bin/sh
+. "$(dirname -- "$0")/_/husky.sh"
+
 npm run format:check || (
     echo '🎭 Prettier (громким голосом):
             "О, горе мне! Какой хаос в отступах!
@@ -14,6 +17,14 @@ npm run lint:check || (
     false
 )
 
+npm run types:check || (
+    echo '🎩 TypeScript (с цилиндром и тростью):
+            "Мой золотой, ваши типы — это скандал!
+            Это дурной тон в приличном обществе."
+            Приведите типы в порядок.'
+    false
+)
+
 npm run build || (
     echo '🎪 Цирк уехал, а билд остался.
             Клоуны в панике. Слон в node_modules.
@@ -22,4 +33,4 @@ npm run build || (
 )
 
 echo '🌟 БРАВО! Занавес! Код прошёл все круги ада!
-       Commit принят. Аплодисменты.'
+       Commit принят. Аплодисменты.'npm run format:check && npm run lint:check && npm run types:check && npm run build
