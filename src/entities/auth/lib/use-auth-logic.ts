@@ -21,7 +21,11 @@ export const useAuthLogic = () => {
     onSuccess: () => navigate(appRouting.auth.path, { replace: true }),
   });
 
-  const { shop, isLoading: isShopLoading, error: errorShopInfo } = useShopInfo();
+  const {
+    shop,
+    isLoading: isShopLoading,
+    error: errorShopInfo,
+  } = useShopInfo();
 
   useEffect(() => {
     if (!getCookie('pointId') && !isShopLoading && !isInitialized) {

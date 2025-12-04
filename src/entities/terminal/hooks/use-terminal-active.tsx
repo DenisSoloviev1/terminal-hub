@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { addToast } from '@heroui/toast';
 
 import { terminalApi } from '../api';
-import { Terminal, TerminalListResponse } from '../model';
+import { TerminalListResponse } from '../model';
 
 export const useTerminalActive = ({
   onSuccess,
@@ -22,9 +22,7 @@ export const useTerminalActive = ({
         queryKey: [terminalApi.baseKey, 'dashboard'],
       });
 
-      const previousCache = queryClient.getQueriesData<{
-        terminals: Terminal[];
-      }>({
+      const previousCache = queryClient.getQueriesData<TerminalListResponse>({
         queryKey: [terminalApi.baseKey, 'list'],
       });
 
