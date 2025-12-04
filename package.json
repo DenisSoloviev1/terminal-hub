@@ -1,5 +1,5 @@
 {
-  "name": "hub-server",
+  "name": "terminal-hub",
   "private": true,
   "version": "0.0.0",
   "type": "module",
